@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detection Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            color: #333;
+        }
+        h1 {
+            color: #3498db;
+        }
+        .result-positive {
+            color: red;
+            font-weight: bold;
+        }
+        .result-negative {
+            color: green;
+            font-weight: bold;
+        }
+        .result-message {
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        footer {
+            margin-top: 50px;
+            font-size: 0.9em;
+            color: #555;
+        }
+        footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello, {{ user_name or 'User' }}!</h1>
+    <h2>Detection Result</h2>
+
+    <!-- Display the main result message -->
+    <p class="result-message {{ 'result-positive' if result == 'Cancer Detected' else 'result-negative' }}">
+        {{ result }}
+    </p>
+
+    <!-- Conditional message based on detection result -->
+    {% if result == 'Cancer Detected' %}
+        <p class="result-positive">Warning: Consult a healthcare provider for a detailed check-up.</p>
+    {% else %}
+        <p class="result-negative">No cancer detected. However, regular check-ups are recommended.</p>
+    {% endif %}
+    
+    <!-- Button to upload another image -->
+    <button onclick="confirmRedirect()">Upload Another Image</button>
+
+    <!-- Link to download PDF report -->
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('download_report') }}" target="_blank">Download Detailed Report (PDF)</a>
+    </div>
+
+    <script>
+        function confirmRedirect() {
+            if (confirm("Are you sure you want to upload another image?")) {
+                window.location.href = '/upload';
+            }
+        }
+    </script>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2024 Cancer Detection App. For inquiries, <a href="mailto:soumyadipchangder7@gmail.com">contact support</a>.</p>
+    </footer>
+</body>
+</html>

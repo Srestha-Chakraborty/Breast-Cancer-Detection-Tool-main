@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Image for Cancer Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            color: #333;
+        }
+        h1 {
+            color: #3498db;
+        }
+        #loader {
+            display: none;
+            margin-top: 20px;
+        }
+        .spinner {
+            border: 8px solid #f3f3f3;
+            border-top: 8px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        form {
+            margin-top: 30px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        input[type="file"],
+        input[type="text"] {
+            margin-bottom: 20px;
+            padding: 8px;
+            width: 80%;
+            max-width: 300px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .instructions {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Upload an Image for Cancer Detection</h1>
+    <form action="/detect-cancer" method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+        <label for="name">Enter Your Name (Optional)</label>
+        <input type="text" id="name" name="name" placeholder="Your Name">
+
+        <label for="image">Choose file</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+        
+        <button type="submit">Upload Image</button>
+    </form>
+    
+    <!-- Loading spinner -->
+    <div id="loader" class="spinner"></div>
+    <p id="loading-text" style="display:none;">Processing your image...</p>
+
+    <!-- Instructions -->
+    <div class="instructions">
+        <p>Please upload a clear, close-up image in JPG or PNG format for the most accurate results. Maximum file size: 2MB.</p>
+    </div>
+
+    <script>
+        function showLoader() {
+            document.getElementById('loader').style.display = 'block';
+            document.getElementById('loading-text').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

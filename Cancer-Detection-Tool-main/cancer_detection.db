@@ -1,0 +1,14 @@
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL,
+    password TEXT NOT NULL -- We will hash passwords for security
+);
+
+CREATE TABLE uploads (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    upload_date TEXT,
+    image_path TEXT,
+    result TEXT,
+    FOREIGN KEY (user_id) REFERENCES users (id)
+);
